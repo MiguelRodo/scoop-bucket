@@ -1,19 +1,19 @@
 {
-    "version": "2.7.2",
+    "version": "2.8.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/MiguelRodo/repos/releases/download/v2.7.2/repos_2.7.2_windows_amd64.zip",
+            "url": "https://github.com/MiguelRodo/repos/releases/download/v2.8.0/repos_2.8.0_windows_amd64.zip",
             "bin": [
                 "repos.exe"
             ],
-            "hash": "cc003adeec202b727afd9f5b4818b974d37cbf14cc77e7cb62b6c9d4923e9020"
+            "hash": "9e56f07c4807995e197912c3f03d3b6685f875991516c6b93ab8639c932b3340"
         },
         "arm64": {
-            "url": "https://github.com/MiguelRodo/repos/releases/download/v2.7.2/repos_2.7.2_windows_arm64.zip",
+            "url": "https://github.com/MiguelRodo/repos/releases/download/v2.8.0/repos_2.8.0_windows_arm64.zip",
             "bin": [
                 "repos.exe"
             ],
-            "hash": "59658d7aa0b55c9ccc5ba83105c80de568669b50a1d9e621ef212721f0bed6ee"
+            "hash": "09b8c544c4cc3ea126f0bf26b321f94b9a740091a80afdf09c7e72fff3a24894"
         }
     },
     "homepage": "https://github.com/MiguelRodo/repos",
