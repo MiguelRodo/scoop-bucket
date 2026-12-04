@@ -1,19 +1,19 @@
 {
-    "version": "0.9.3",
+    "version": "0.10.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/MiguelRodo/setupmjr/releases/download/v0.9.3/setupmjr_0.9.3_windows_amd64.zip",
+            "url": "https://github.com/MiguelRodo/setupmjr/releases/download/v0.10.0/setupmjr_0.10.0_windows_amd64.zip",
             "bin": [
                 "setupmjr.exe"
             ],
-            "hash": "6d2c8570243ec1a2262dbe8934263e6d58681b8b18f27dabe9e39e910fca4240"
+            "hash": "569327aed4d50ea3c5d7f0cbb1e981f2eb7c66c40fea63c729dfed614fbeb8b2"
         },
         "arm64": {
-            "url": "https://github.com/MiguelRodo/setupmjr/releases/download/v0.9.3/setupmjr_0.9.3_windows_arm64.zip",
+            "url": "https://github.com/MiguelRodo/setupmjr/releases/download/v0.10.0/setupmjr_0.10.0_windows_arm64.zip",
             "bin": [
                 "setupmjr.exe"
             ],
-            "hash": "e6dd7328706e3b05b3c58d331e7ec18a14b6827e96d1f7a4afc76a7e7c10f93a"
+            "hash": "a157d54ec9566f3e4fa86889a217c8e7637831ff98e433234c2a7a1040905ca2"
         }
     },
     "homepage": "https://github.com/MiguelRodo/setupmjr",
