@@ -1,0 +1,36 @@
+name: Verify Windows packages
+on:
+  push:
+    branches: [verify/v4-windows]
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 3eb18711a98ab25c495defccafe974e5f43d5e80
+          path: portable/buckets/miguelrodo
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: ScoopInstaller/Scoop
+          ref: e6aa3b366bdee8ed138c1e0f7b85192ebdd35d0f
+          path: portable/apps/scoop/current
+          persist-credentials: false
+      - shell: pwsh
+        run: |
+          $env:SCOOP = "$PWD\portable"
+          $env:PATH = "$env:SCOOP\shims;$env:PATH"
+          $scoopScript = "$env:SCOOP\apps\scoop\current\bin\scoop.ps1"
+          & $scoopScript config last_update (Get-Date -Format o)
+          & $scoopScript install miguelrodo/setupmjr
+          if ($LASTEXITCODE) { throw "Scoop installation failed" }
+          foreach ($app in 'repos', 'setupmjr') {
+            $version = (Get-Content -Raw "$env:SCOOP\buckets\miguelrodo\$app.json" | ConvertFrom-Json).version
+            $output = & "$env:SCOOP\shims\$app.exe" --version
+            Write-Host $output
+            if ($LASTEXITCODE -or $output -ne "$app version $version") { throw "Incorrect $app installation" }
+          }
